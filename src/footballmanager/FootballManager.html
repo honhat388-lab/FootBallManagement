@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootballManager.java</title>
+    <style>
+        body {
+            font-family: Consolas, "Courier New", monospace;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            padding: 20px;
+        }
+        pre {
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .keyword { color: #569cd6; }
+        .comment { color: #6a9955; }
+        .string { color: #d69d85; }
+    </style>
+</head>
+<body>
+<pre><code>&lt;!-- FootballManager.java --&gt;
+
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package footballmanager;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Scanner;
+import java.text.SimpleDateFormat;
+public class FootballManager {
+
+   static Scanner sc = new Scanner(System.in);
+
+    // =====================================
+    // DATA STORAGE
+    // =====================================
+    static ArrayList&lt;String[]&gt; playerList = new ArrayList&lt;&gt;();
+
+    static ArrayList&lt;String[]&gt; trainingList = new ArrayList&lt;&gt;();
+
+    static ArrayList&lt;String[]&gt; attendanceList = new ArrayList&lt;&gt;();
+
+    static ArrayList&lt;String[]&gt; matchList = new ArrayList&lt;&gt;();
+
+    static ArrayList&lt;String[]&gt; performanceList = new ArrayList&lt;&gt;();
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n=========== FOOTBALL MANAGEMENT SYSTEM ===========");
+
+            System.out.println("1. Player Management");
+            System.out.println("2. Training Management");
+            System.out.println("3. Match Management");
+            System.out.println("4. Performance Management");
+            System.out.println("5. Reports");
+            System.out.println("0. Exit");
+
+            System.out.print("Choose option: ");
+
+            choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1:
+                    playerMenu();
+                    break;
+
+                case 2:
+                    trainingMenu();
+                    break;
+
+                case 3:
+                    matchMenu();
+                    break;
+
+                case 4:
+                    performanceMenu();
+                    break;
+
+                case 5:
+                    reportMenu();
+                    break;
+
+                case 0:
+                    System.out.println("Exit program.");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 0);
+    }
+
+    // =====================================
+    // PLAYER MENU
+    // =====================================
+    public static void playerMenu() {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n----------- PLAYER MANAGEMENT -----------");
+
+            System.out.println("1. Add Player");
+            System.out.println("2. Update Player");
+            System.out.println("3. View Players");
+            System.out.println("4. Search Player");
+            System.out.println("0. Back");
+
+            System.out.print("Choose option: ");
+
+            choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1:
+                    addPlayer();
+                    break;
+
+                case 2:
+                    updatePlayer();
+                    break;
+
+                case 3:
+                    viewPlayers();
+                    break;
+
+                case 4:
+                    searchPlayer();
+                    break;
+            }
+
+        } while (choice != 0);
+    }
+
+    // =====================================
+    // ADD PLAYER
+    // =====================================
+    public static void addPlayer() {
+
+        System.out.println("----------- ADD PLAYER -----------");
+
+        String[] player = new String[8];
+
+        while (true) {
+
+            System.out.print("Player ID: ");
+            player[0] = sc.nextLine();
+
+            if (player[0].isEmpty()) {
+
+                System.out.println("Player ID cannot be empty.");
+                continue;
+            }
+
+            if (isDuplicatePlayer(player[0])) {
+
+                System.out.println("Duplicated ID.");
+                continue;
+            }
+
+            break;
+        }
+
+        System.out.print("Full Name: ");
+        player[1] = sc.nextLine();
+
+        System.out.print("Age: ");
+        player[2] = sc.nextLine();
+
+        System.out.print("Nationality: ");
+        player[3] = sc.nextLine();
+
+        System.out.print("Position: ");
+        player[4] = sc.nextLine();
+
+        System.out.print("Shirt Number: ");
+        player[5] = sc.nextLine();
+
+        System.out.print("Salary: ");
+        player[6] = sc.nextLine();
+
+        System.out.print("Status: ");
+        player[7] = sc.nextLine();
+
+        playerList.add(player);
+
+        System.out.println("Player added successfully.");
+    }
+
+    // =====================================
+    // UPDATE PLAYER
+    // =====================================
+    public static void updatePlayer() {
+
+        System.out.print("Enter Player ID: ");
+
+        String id = sc.nextLine();
+
+        int found = -1;
+
+        for (int i = 0; i &lt; playerList.size(); i++) {
+
+            if (playerList.get(i)[0].equalsIgnoreCase(id)) {
+
+                found = i;
+                break;
+            }
+        }
+
+        if (found == -1) {
+
+            System.out.println("Player not found.");
+            return;
+        }
+
+        String[] player = playerList.get(found);
+
+        System.out.print("New Position: ");
+        player[4] = sc.nextLine();
+
+        System.out.print("New Shirt Number: ");
+        player[5] = sc.nextLine();
+
+        System.out.print("New Salary: ");
+        player[6] = sc.nextLine();
+
+        System.out.print("New Status: ");
+        player[7] = sc.nextLine();
+
+        System.out.println("Updated successfully.");
+    }
+
+    // =====================================
+    // VIEW PLAYERS
+    // =====================================
+    public static void viewPlayers() {
+
+        if (playerList.isEmpty()) {
+
+            System.out.println("No players.");
+            return;
+        }
+
+        System.out.printf("%-10s %-20s %-10s %-15s %-15s\n",
+                "ID",
+                "Name",
+                "Age",
+                "Position",
+                "Status");
+
+        for (String[] p : playerList) {
+
+            System.out.printf("%-10s %-20s %-10s %-15s %-15s\n",
+                    p[0],
+                    p[1],
+                    p[2],
+                    p[4],
+                    p[7]);
+        }
+    }
+
+    // =====================================
+    // SEARCH PLAYER
+    // =====================================
+    public static void searchPlayer() {
+
+        System.out.print("Enter keyword: ");
+
+        String keyword = sc.nextLine().toLowerCase();
+
+        boolean found = false;
+
+        for (String[] p : playerList) {
+
+            if (p[1].toLowerCase().contains(keyword)) {
+
+                System.out.println(
+                        p[0] + " | "
+                        + p[1] + " | "
+                        + p[4]
+                );
+
+                found = true;
+            }
+        }
+
+        if (!found) {
+
+            System.out.println("No player found.");
+        }
+    }
+
+    // =====================================
+    // CHECK DUPLICATE PLAYER
+    // =====================================
+    public static boolean isDuplicatePlayer(String id) {
+
+        for (String[] p : playerList) {
+
+            if (p[0].equalsIgnoreCase(id)) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // =====================================
+    // TRAINING MENU
+    // =====================================
+    public static void trainingMenu() {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n----------- TRAINING MANAGEMENT -----------");
+
+            System.out.println("1. Create Training Session");
+            System.out.println("2. Record Attendance");
+            System.out.println("3. View Training History");
+            System.out.println("0. Back");
+
+            System.out.print("Choose option: ");
+
+            choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1:
+                    createTraining();
+                    break;
+
+                case 2:
+                    recordAttendance();
+                    break;
+
+                case 3:
+                    viewTrainingHistory();
+                    break;
+            }
+
+        } while (choice != 0);
+    }
+
+    // =====================================
+    // CREATE TRAINING
+    // =====================================
+    public static void createTraining() {
+
+        String[] training = new String[4];
+
+        training[0] = "TR" + (trainingList.size() + 1);
+
+        System.out.println("Training ID: " + training[0]);
+
+        System.out.print("Date: ");
+        training[1] = sc.nextLine();
+
+        System.out.print("Location: ");
+        training[2] = sc.nextLine();
+
+        System.out.print("Topic: ");
+        training[3] = sc.nextLine();
+
+        trainingList.add(training);
+
+        System.out.println("Training session created successfully.");
+    }
+
+    // =====================================
+    // RECORD ATTENDANCE
+    // =====================================
+    public static void recordAttendance() {
+
+        System.out.print("Training ID: ");
+
+        String trainingId = sc.nextLine();
+
+        boolean found = false;
+
+        for (String[] tr : trainingList) {
+
+            if (tr[0].equalsIgnoreCase(trainingId)) {
+
+                found = true;
+                break;
+            }
+        }
+
+        if (!found) {
+
+            System.out.println("Training not found.");
+            return;
+        }
+
+        System.out.print("Player ID: ");
+        String playerId = sc.nextLine();
+
+        System.out.print("Attendance (Present/Absent): ");
+        String status = sc.nextLine();
+
+        String[] attendance = {
+            trainingId,
+            playerId,
+            status
+        };
+
+        attendanceList.add(attendance);
+
+        System.out.println("Attendance recorded successfully.");
+    }
+
+    // =====================================
+    // VIEW TRAINING HISTORY
+    // =====================================
+    public static void viewTrainingHistory() {
+
+        if (trainingList.isEmpty()) {
+
+            System.out.println("No training records.");
+            return;
+        }
+
+        System.out.printf("%-10s %-15s %-20s %-20s\n",
+                "ID",
+                "Date",
+                "Location",
+                "Topic");
+
+        for (String[] tr : trainingList) {
+
+            System.out.printf("%-10s %-15s %-20s %-20s\n",
+                    tr[0],
+                    tr[1],
+                    tr[2],
+                    tr[3]);
+        }
+    }
+
+    // =====================================
+    // MATCH MENU
+    // =====================================
+    public static void matchMenu() {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n----------- MATCH MANAGEMENT -----------");
+
+            System.out.println("1. Create Match Record");
+            System.out.println("2. View Match History");
+            System.out.println("0. Back");
+
+            System.out.print("Choose option: ");
+
+            choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1:
+                    createMatchRecord();
+                    break;
+
+                case 2:
+                    viewMatchHistory();
+                    break;
+            }
+
+        } while (choice != 0);
+    }
+
+    // =====================================
+    // CREATE MATCH RECORD
+    // =====================================
+    public static void createMatchRecord() {
+
+        String[] match = new String[4];
+
+        while (true) {
+
+            System.out.print("Match ID: ");
+            match[0] = sc.nextLine();
+
+            if (match[0].isEmpty()) {
+
+                System.out.println("ID cannot be empty.");
+                continue;
+            }
+
+            if (isDuplicateMatch(match[0])) {
+
+                System.out.println("Duplicated ID.");
+                continue;
+            }
+
+            break;
+        }
+
+        while (true) {
+
+            System.out.print("Date (dd/MM/yyyy): ");
+            match[1] = sc.nextLine();
+
+            if (!isValidDate(match[1])) {
+
+                System.out.println("Invalid date.");
+                continue;
+            }
+
+            break;
+        }
+
+        System.out.print("Opponent Team: ");
+        match[2] = sc.nextLine();
+
+        System.out.print("Match Type: ");
+        match[3] = sc.nextLine();
+
+        matchList.add(match);
+
+        System.out.println("Match record created successfully.");
+    }
+
+    // =====================================
+    // VIEW MATCH HISTORY
+    // =====================================
+    public static void viewMatchHistory() {
+
+        if (matchList.isEmpty()) {
+
+            System.out.println("No match records.");
+            return;
+        }
+
+        System.out.printf("%-10s %-15s %-20s %-15s\n",
+                "ID",
+                "Date",
+                "Opponent",
+                "Type");
+
+        for (String[] match : matchList) {
+
+            System.out.printf("%-10s %-15s %-20s %-15s\n",
+                    match[0],
+                    match[1],
+                    match[2],
+                    match[3]);
+        }
+    }
+
+    // =====================================
+    // CHECK DUPLICATE MATCH
+    // =====================================
+    public static boolean isDuplicateMatch(String id) {
+
+        for (String[] m : matchList) {
+
+            if (m[0].equalsIgnoreCase(id)) {
+
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    // =====================================
+    // VALID DATE
+    // =====================================
+    public static boolean isValidDate(String date) {
+
+        try {
+
+            SimpleDateFormat sdf =
+                    new SimpleDateFormat("dd/MM/yyyy");
+
+            sdf.setLenient(false);
+
+            sdf.parse(date);
+
+            return true;
+
+        } catch (Exception e) {
+
+            return false;
+        }
+    }
+
+    // =====================================
+    // PERFORMANCE MENU
+    // =====================================
+    public static void performanceMenu() {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n----------- PERFORMANCE MANAGEMENT -----------");
+
+            System.out.println("1. Add Performance");
+            System.out.println("2. View Performance");
+            System.out.println("0. Back");
+
+            System.out.print("Choose option: ");
+
+            choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1:
+                    addPerformance();
+                    break;
+
+                case 2:
+                    viewPerformance();
+                    break;
+            }
+
+        } while (choice != 0);
+    }
+
+    // =====================================
+    // ADD PERFORMANCE
+    // =====================================
+    public static void addPerformance() {
+
+        String[] performance = new String[7];
+
+        System.out.print("Match ID: ");
+        performance[0] = sc.nextLine();
+
+        System.out.print("Player ID: ");
+        performance[1] = sc.nextLine();
+
+        System.out.print("Goals: ");
+        performance[2] = sc.nextLine();
+
+        System.out.print("Assists: ");
+        performance[3] = sc.nextLine();
+
+        System.out.print("Yellow Cards: ");
+        performance[4] = sc.nextLine();
+
+        System.out.print("Red Cards: ");
+        performance[5] = sc.nextLine();
+
+        System.out.print("Minutes Played: ");
+        performance[6] = sc.nextLine();
+
+        performanceList.add(performance);
+
+        System.out.println("Performance saved successfully.");
+    }
+
+    // =====================================
+    // VIEW PERFORMANCE
+    // =====================================
+    public static void viewPerformance() {
+
+        if (performanceList.isEmpty()) {
+
+            System.out.println("No performance records.");
+            return;
+        }
+
+        System.out.printf("%-10s %-10s %-10s %-10s\n",
+                "Match",
+                "Player",
+                "Goals",
+                "Assists");
+
+        for (String[] p : performanceList) {
+
+            System.out.printf("%-10s %-10s %-10s %-10s\n",
+                    p[0],
+                    p[1],
+                    p[2],
+                    p[3]);
+        }
+    }
+
+    // =====================================
+    // REPORT MENU
+    // =====================================
+    public static void reportMenu() {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n----------- REPORTS -----------");
+
+            System.out.println("1. Top Goal Scorers");
+            System.out.println("0. Back");
+
+            System.out.print("Choose option: ");
+
+            choice = Integer.parseInt(sc.nextLine());
+
+            switch (choice) {
+
+                case 1:
+                    topGoalScorers();
+                    break;
+            }
+
+        } while (choice != 0);
+    }
+
+    // =====================================
+    // TOP GOAL SCORERS
+    // =====================================
+    public static void topGoalScorers() {
+
+        if (performanceList.isEmpty()) {
+
+            System.out.println("No performance data.");
+            return;
+        }
+
+        HashMap&lt;String, Integer&gt; goalMap =
+                new HashMap&lt;&gt;();
+
+        for (String[] p : performanceList) {
+
+            String playerId = p[1];
+
+            int goals = Integer.parseInt(p[2]);
+
+            if (goalMap.containsKey(playerId)) {
+
+                goalMap.put(playerId,
+                        goalMap.get(playerId) + goals);
+
+            } else {
+
+                goalMap.put(playerId, goals);
+            }
+        }
+
+        System.out.printf("%-10s %-20s %-10s\n",
+                "Player ID",
+                "Name",
+                "Goals");
+
+        for (Map.Entry&lt;String, Integer&gt; entry
+                : goalMap.entrySet()) {
+
+            String playerName =
+                    getPlayerName(entry.getKey());
+
+            System.out.printf("%-10s %-20s %-10d\n",
+                    entry.getKey(),
+                    playerName,
+                    entry.getValue());
+        }
+    }
+
+    // =====================================
+    // GET PLAYER NAME
+    // =====================================
+    public static String getPlayerName(String playerId) {
+
+        for (String[] p : playerList) {
+
+            if (p[0].equalsIgnoreCase(playerId)) {
+
+                return p[1];
+            }
+        }
+
+        return "Unknown";
+    }
+}
+</code></pre>
+</body>
+</html>
